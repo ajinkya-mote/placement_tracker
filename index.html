@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Placement Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <h1>🎓 Placement Tracker</h1>
+  <p>Colleges • Companies • Students</p>
+</header>
+
+<nav>
+  <button class="tab active" onclick="loadColleges()">Colleges</button>
+  <button class="tab" onclick="loadCompanies()">Companies</button>
+  <button class="tab" onclick="loadStudents()">Students</button>
+</nav>
+
+<section id="filters" class="filters">
+  <select id="collegeFilter" onchange="applyCollegeFilter()">
+    <option value="">All Colleges</option>
+  </select>
+</section>
+
+<div class="actions">
+  <button class="primary" onclick="openAddModal()">➕ Add</button>
+</div>
+
+<section id="dashboard" class="dashboard">
+  <div class="summary-card">
+    <h4>Total Students</h4>
+    <p id="totalStudents">0</p>
+  </div>
+  <div class="summary-card green">
+    <h4>Placed</h4>
+    <p id="placedCount">0</p>
+  </div>
+  <div class="summary-card red">
+    <h4>Not Placed</h4>
+    <p id="notPlacedCount">0</p>
+  </div>
+</section>
+
+<section id="chartSection" class="chart-section">
+  <canvas id="statusChart" width="260" height="260"></canvas>
+</section>
+
+<section id="analytics" class="analytics"></section>
+
+<main>
+  <div id="loader" class="grid"></div>
+  <div id="content" class="grid"></div>
+</main>
+
+
+
+<div class="pagination">
+  <button onclick="prevPage()">Prev</button>
+  <span id="pageInfo"></span>
+  <button onclick="nextPage()">Next</button>
+</div>
+
+<!-- ADD / EDIT MODAL -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+
+    <div id="studentForm">
+      <input id="studentId" placeholder="Student ID">
+      <input id="fullName" placeholder="Full Name">
+      <input id="degree" placeholder="Degree">
+      <select id="status">
+        <option>Placed</option>
+        <option>Not Placed</option>
+      </select>
+    </div>
+
+    <div id="collegeForm">
+      <input id="collegeId" placeholder="College ID">
+      <input id="collegeName" placeholder="College Name">
+      <input id="collegeCity" placeholder="City">
+      <input id="collegeStudents" placeholder="Total Students">
+    </div>
+
+    <div id="companyForm">
+      <input id="companyId" placeholder="Company ID">
+      <input id="companyName" placeholder="Company Name">
+      <input id="companyIndustry" placeholder="Industry">
+    </div>
+
+    <div class="modal-actions">
+      <button class="primary" onclick="save()">Save</button>
+      <button onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- CONFIRM DELETE -->
+<div id="confirmModal" class="modal">
+  <div class="modal-box">
+    <h3>Confirm Delete</h3>
+    <p>Are you sure you want to delete?</p>
+    <div class="modal-actions">
+      <button class="delete" onclick="confirmDelete()">Delete</button>
+      <button onclick="closeConfirm()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- UNDO TOAST -->
+<div id="undoToast" class="undo-toast">
+  Item deleted
+  <button onclick="undoDelete()">UNDO</button>
+</div>
+<!-- CONFIRM DELETE MODAL -->
+<div id="confirmModal" class="modal">
+  <div class="modal-box">
+    <h3>Confirm Delete</h3>
+    <p>Are you sure you want to delete this item?</p>
+    <div class="modal-actions">
+      <button class="delete" onclick="confirmDelete()">Delete</button>
+      <button onclick="closeConfirm()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- UNDO TOAST -->
+<div id="undoToast" class="undo-toast">
+  Item deleted
+  <button onclick="undoDelete()">UNDO</button>
+</div>
+
+
+<footer>
+  © 2026 Placement Tracker • Developed by <b>Ajinkya Vijay Mote</b>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
